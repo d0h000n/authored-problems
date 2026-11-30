@@ -498,10 +498,10 @@ function home(){
     </figure>
   </section>
   ${featured()}
-  <section class="road" aria-labelledby="road-h">
+  <div class="road-pin" id="roadpin"><section class="road" aria-labelledby="road-h">
     <div class="sec-head"><h2 id="road-h">내가 걸어온 길</h2><span>낸 순서대로. 스크롤하면 길이 이어지고, 점을 누르면 문제로 가요.</span></div>
     <div class="trail" id="trail"></div>
-  </section>`;
+  </section></div>`;
   drawTrail();
   document.querySelectorAll('svg[data-thumb]').forEach(s=>{const F=FEATURE_JS[s.dataset.thumb];if(F&&F.thumb)F.thumb(s)});
 }
@@ -567,7 +567,17 @@ function drawTrail(){
   }
   el.insertAdjacentHTML('beforeend',minis);
   rv.style.strokeDasharray=len+' '+(len+10);
-  trail={el,rv,len,S,H,W,horiz:wide,walker:el.querySelector('.walker'),marks:[...el.querySelectorAll('[data-y]')],shown:-1};
+  // 가로 길: 길 띠가 화면에 다 들어오면 그 자리에 고정하고, 고정된 동안의 스크롤로 길을 그린다
+  const pin=document.getElementById('roadpin'), sec=pin&&pin.querySelector('.road');
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let dist=0, stickTop=0;
+  if(pin&&wide&&!reduce){
+    const sh=sec.offsetHeight; stickTop=Math.max(16,Math.round((innerHeight-sh)/2));
+    dist=Math.round(Math.max(700,W*.9));
+    sec.style.position='sticky'; sec.style.top=stickTop+'px';
+    pin.style.height=(sh+dist)+'px';
+  }else if(pin){ sec.style.position=''; sec.style.top=''; pin.style.height=''; }
+  trail={el,rv,len,S,H,W,horiz:wide,pin,dist,stickTop,walker:el.querySelector('.walker'),marks:[...el.querySelectorAll('[data-y]')],shown:-1};
   progress(true);
 }
 function progress(){
@@ -578,7 +588,9 @@ function progress(){
   let L0;
   if(trail.horiz){
     // 길 윗부분이 화면 아래 90%에 닿으면 시작, 30%까지 올라오면 끝까지 그린다
-    const f=reduce||atEnd?1:Math.min(1,Math.max(0,(innerHeight*.9-r.top)/(innerHeight*.6)));
+    let f=1;
+    if(!reduce&&trail.dist){const pr=trail.pin.getBoundingClientRect();f=Math.min(1,Math.max(0,(trail.stickTop-pr.top)/trail.dist));}
+    if(atEnd) f=1;
     const X=f*trail.W;
     let k=trail.S.findIndex(s=>s[2]>X); if(k<0)k=trail.S.length-1;
     L0=f>=1?trail.len:Math.max(0,trail.S[k][1]);
@@ -596,7 +608,8 @@ function progress(){
 }
 let ticking=false;
 window.addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(()=>{ticking=false;progress()})}},{passive:true});
-window.addEventListener('resize',()=>{const el=document.getElementById('trail');if(el&&Math.abs(el.clientWidth-lastW)>4)drawTrail()});
+let lastH=innerHeight;
+window.addEventListener('resize',()=>{const el=document.getElementById('trail');if(el&&(Math.abs(el.clientWidth-lastW)>4||Math.abs(innerHeight-lastH)>40)){lastH=innerHeight;drawTrail()}});
 
 let lastP=null;
 const EXTRA=/*EXTRA*/;
