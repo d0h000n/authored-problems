@@ -1,0 +1,105 @@
+{
+  "groups": [
+    {
+      "tests": "1",
+      "generator": "직접 작성",
+      "desc": "예제. 4정점 경로와 5정점 트리, 두 케이스."
+    },
+    {
+      "tests": "2–5",
+      "generator": "generator, semi_linear",
+      "desc": "정점 $10^6$개짜리 애벌레 트리 하나. 시드만 다른 네 벌."
+    },
+    {
+      "tests": "6–10",
+      "generator": "generator, linear",
+      "desc": "경로. 트리 수 1, 2, 3, 10, 100."
+    },
+    {
+      "tests": "11–15",
+      "generator": "generator, binary",
+      "desc": "완전 이진 트리. 트리 수 1, 2, 3, 10, 100."
+    },
+    {
+      "tests": "16–20",
+      "generator": "generator, three_legs",
+      "desc": "루트에서 세 갈래로 뻗은 경로. 트리 수 1, 2, 3, 10, 100."
+    },
+    {
+      "tests": "21–25",
+      "generator": "generator, semi_linear",
+      "desc": "애벌레 트리. 트리 수 1, 2, 3, 10, 100."
+    },
+    {
+      "tests": "26–30",
+      "generator": "generator, full_degree",
+      "desc": "내부 정점의 차수가 모두 3인 트리. 트리 수 1, 2, 3, 10, 100."
+    },
+    {
+      "tests": "31–35",
+      "generator": "generator, random",
+      "desc": "최대 차수 3인 무작위 트리. 트리 수 1, 2, 3, 10, 100."
+    },
+    {
+      "tests": "36–37",
+      "generator": "generator, omakase",
+      "desc": "여섯 모양을 번갈아 섞은 30개, 70개."
+    },
+    {
+      "tests": "38–46",
+      "generator": "fixed_root_gen",
+      "desc": "경로, 애벌레, 세 갈래 트리를 정점 $10^6$개로 하나씩. 목표는 모양의 1번 정점(끝점이나 루트)."
+    },
+    {
+      "tests": "47–49",
+      "generator": "centroid_semi_linear",
+      "desc": "정점 $10^6$개 애벌레 트리. 목표는 가운데 정점이라 센트로이드에 가깝다."
+    },
+    {
+      "tests": "50",
+      "generator": "직접 작성",
+      "desc": "패키지에 원본이 없어 내용을 확인할 수 없다."
+    },
+    {
+      "tests": "51–66",
+      "generator": "gen_binkill",
+      "desc": "정점 $2^{19}-1$개 완전 이진 트리. 목표는 가장 깊은 잎. 루트와 두 자식의 처음 색을 16가지로 바꿔 가며 넣는다."
+    },
+    {
+      "tests": "67–82",
+      "generator": "gen_doublecent_binkill",
+      "desc": "완전 이진 트리 두 개의 루트를 이은 트리라 센트로이드가 둘이다. 목표가 센트로이드 자신인 경우와 깊은 정점인 경우, 두 센트로이드의 처음 색 조합을 모두 넣는다."
+    },
+    {
+      "tests": "83–85",
+      "generator": "gen_doublecent_binkill",
+      "desc": "위와 같은 모양을 정점 8,190개로 줄여 한 입력에 100개. 목표는 센트로이드."
+    }
+  ],
+  "shapes": [
+    {
+      "id": "linear",
+      "label": "경로"
+    },
+    {
+      "id": "binary",
+      "label": "완전 이진 트리"
+    },
+    {
+      "id": "three_legs",
+      "label": "세 갈래"
+    },
+    {
+      "id": "semi_linear",
+      "label": "애벌레"
+    },
+    {
+      "id": "full_degree",
+      "label": "차수 3 꽉 찬 트리"
+    },
+    {
+      "id": "random",
+      "label": "무작위 (최대 차수 3)"
+    }
+  ]
+}

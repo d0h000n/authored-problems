@@ -1,0 +1,34 @@
+{
+  "id": 31426,
+  "package": "shuffled-tree",
+  "blurb": "트리의 색을 30번 이하로 바꿔 두면, 번호가 모두 섞인 뒤에도 표시한 정점을 다시 찾을 수 있을까? 투 스텝 문제의 풀이를 층으로 쌓아 돌려 보고, 85개 테스트를 만든 생성기와 인터랙터, 솔루션 17개를 다시 채점한 결과까지 정리했어요.",
+  "thumb": "viz",
+  "script": "viz.js",
+  "tabs": [
+    {
+      "id": "statement",
+      "label": "지문"
+    },
+    {
+      "id": "viz",
+      "label": "풀이 시각화",
+      "file": "viz.html"
+    },
+    {
+      "id": "data",
+      "label": "데이터 구성",
+      "file": "data.html"
+    },
+    {
+      "id": "judge",
+      "label": "인터랙터와 체커",
+      "file": "judge.html"
+    },
+    {
+      "id": "sols",
+      "label": "솔루션 비교",
+      "file": "sols.html"
+    }
+  ],
+  "kstrip": true
+}
