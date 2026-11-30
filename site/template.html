@@ -6,7 +6,7 @@
 <title>김도훈이 출제한 알고리즘 문제</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@400;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@400;600;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
 <style>
 :root{
   --paper:#F2F4F6; --sheet:#FFFFFF; --ink:#17202A; --muted:#5A6573; --rule:#D3D9E0; --faint:#E6EAEE;
@@ -337,18 +337,104 @@ footer .flinks{display:flex;gap:16px}
 }
 @media (prefers-reduced-motion:reduce){.stop,.dot{transition:none}}
 </style>
+<style>
+/* ---- 문제집 레이아웃 ---- */
+:root{--desk:#EDF0F3;--paper:#FFFFFF;--ink:#121821;--muted:#5D6673;--rule:#D8DDE4;--faint:#ECEFF3;--rail:264px}
+html{background:var(--desk)}
+body{font-size:15px}
+.shell{display:grid;grid-template-columns:var(--rail) minmax(0,1fr);min-height:100vh}
+.side{position:sticky;top:0;height:100vh;overflow:auto;background:var(--paper);border-right:1px solid var(--rule);display:flex;flex-direction:column;padding:22px 0 18px;scrollbar-width:thin}
+.brand{display:block;text-decoration:none;padding:0 22px 18px;border-bottom:1px solid var(--faint)}
+.brand b{display:block;font:700 21px/1.2 var(--serif);letter-spacing:-.01em}
+.brand span{display:block;font-size:12.5px;color:var(--muted);margin-top:3px}
+.toc{flex:1}
+.toc summary{display:none}
+.toc-body{padding:6px 0}
+.yr-g h3{font:600 12px var(--sans);color:var(--muted);margin:14px 22px 4px;font-variant-numeric:tabular-nums}
+.ti{display:grid;grid-template-columns:3px minmax(0,1fr) auto;gap:10px;align-items:center;padding:6px 22px 6px 19px;text-decoration:none;font-size:13.5px;line-height:1.35;color:var(--ink)}
+.ti i{align-self:stretch;background:var(--c);border-radius:2px;min-height:16px}
+.ti .no{font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.ti .dd{font-size:10.5px;font-weight:500;color:var(--muted);border:1px solid var(--rule);border-radius:4px;padding:0 4px;margin-left:6px;vertical-align:1px}
+.ti:hover{background:var(--desk)}
+.ti.on{background:var(--desk);font-weight:500}
+.ti.on .tt{color:var(--ink)}
+.side-foot{display:flex;gap:14px;padding:14px 22px 0;border-top:1px solid var(--faint);font-size:12.5px}
+.side-foot a{color:var(--muted);text-decoration:none}
+.side-foot a:hover{color:var(--ink)}
+.main{min-width:0;padding:0 48px;max-width:1080px}
+footer{margin:56px 0 0;padding:18px 0 32px}
+
+/* 표지 */
+.hero{padding:44px 0 6px;column-gap:48px}
+.hero h1{font:700 clamp(26px,2.6vw,34px)/1.3 var(--serif);letter-spacing:-.02em}
+.hero p{font-size:15px}
+.feat .sec-head h2,.road .sec-head h2{font:700 19px var(--serif);letter-spacing:-.01em}
+.fcard{border-top-width:0;border-left:4px solid var(--c);border-radius:6px;grid-template-columns:340px minmax(0,1fr)}
+.fcard h3{font:700 22px/1.3 var(--serif)}
+
+/* 문제 페이지 머리 */
+.detail{padding:34px 0 0}
+.back{display:none}
+.ph{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:22px;align-items:start;padding:26px 28px;background:var(--paper);border:1px solid var(--rule);border-radius:8px}
+.ph-letter{width:64px;height:64px;border-radius:8px;background:var(--c);color:#fff;display:grid;place-items:center;font:700 36px/1 var(--serif)}
+.ph.light .ph-letter{color:#0B3B2C}
+.ph .src{font-size:12.5px;color:var(--muted);margin:2px 0 4px}
+.ph h1{font:700 clamp(23px,2.4vw,30px)/1.25 var(--serif);letter-spacing:-.015em;margin:0}
+.ph .lim{display:flex;flex-wrap:wrap;gap:4px 20px;margin:10px 0 0;font-size:13px;color:var(--muted)}
+.ph .lim b{color:var(--ink);font-weight:500;margin-left:4px}
+.ph-tier{display:flex;flex-direction:column;align-items:flex-end;gap:6px;font-size:12px;color:var(--muted);padding-top:2px}
+.ph-tier .tier{font-size:14px;padding:3px 10px}
+.tabs{margin:18px 0 0}
+.body{grid-template-columns:minmax(0,1fr) 220px;gap:28px;margin-top:18px}
+.detail .tabs + .body{margin-top:18px}
+.sheet{border-radius:8px;padding:30px 36px}
+.st .tx{font-size:15.5px}
+aside .stat{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:18px 0 18px;padding:14px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);font-size:13px}
+aside .stat div{display:contents}
+aside .stat dt{color:var(--muted)}
+aside .stat dd{margin:0;text-align:right;font-weight:500;font-variant-numeric:tabular-nums}
+.wide{margin-top:18px}
+.pager{margin:28px 0 0}
+
+.shapes{grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.shape{padding:10px 10px 8px}
+.shape figcaption{flex-direction:column;gap:0;font-size:12.5px}
+.wide h2{font:700 18px var(--serif);letter-spacing:-.01em}
+
+@media (max-width:960px){
+  .shell{grid-template-columns:1fr}
+  .side{position:static;height:auto;border-right:0;border-bottom:1px solid var(--rule);padding:14px 0 0}
+  .brand{display:flex;align-items:baseline;gap:10px;padding:0 18px 12px;border-bottom:0}
+  .brand b{font-size:18px}
+  .toc summary{display:flex;justify-content:space-between;cursor:pointer;padding:10px 18px;border-top:1px solid var(--faint);font-size:14px;font-weight:500;list-style:none}
+  .toc summary::-webkit-details-marker{display:none}
+  .toc summary span{color:var(--muted);font-weight:400}
+  .toc[open] summary{border-bottom:1px solid var(--faint)}
+  .ti{padding-left:15px;padding-right:18px}
+  .yr-g h3{margin-left:18px}
+  .side-foot{display:none}
+  .main{padding:0 18px}
+  .back{display:inline-block}
+  .ph{grid-template-columns:auto minmax(0,1fr);padding:18px;gap:14px}
+  .ph-letter{width:48px;height:48px;font-size:26px}
+  .ph-tier{grid-column:1/-1;flex-direction:row;align-items:center}
+  .body{grid-template-columns:1fr}
+  .sheet{padding:20px}
+  .fcard{grid-template-columns:1fr}
+  .shapes{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+</style>
 </head>
 <body>
-<div class="wrap">
-  <header class="top">
-    <a class="me" href="#">김도훈</a>
-    <a href="https://www.acmicpc.net/user//*BOJ*/">BOJ에서 /*BOJ*/ 보기</a>
-  </header>
-  <main id="app"></main>
-  <footer>
-    <span>난이도와 통계는 /*STATS_AS_OF*/ 백준 온라인 저지 기준입니다.</span>
-    <span class="flinks"><a href="https://github.com//*REPO*/">GitHub 레포</a><a href="https://www.acmicpc.net/problem/author//*BOJ*//1">BOJ의 출제 문제 목록</a></span>
-  </footer>
+<div class="shell">
+  <nav class="side" id="side" aria-label="문제 목차"></nav>
+  <div class="main">
+    <main id="app"></main>
+    <footer>
+      <span>난이도와 통계는 /*STATS_AS_OF*/ 백준 온라인 저지 기준입니다.</span>
+      <a href="https://www.acmicpc.net/problem/author//*BOJ*//1">BOJ의 출제 문제 목록</a>
+    </footer>
+  </div>
 </div>
 <script>
 const P = /*DATA*/;
@@ -369,6 +455,18 @@ const contests=[];L.forEach(p=>{let c=contests.find(c=>c.name===p.contest);if(!c
 const solo=P.filter(p=>p.authors.length===1).length;
 const totalSolvers=P.reduce((a,p)=>a+p.solvers,0);
 
+
+function side(cur){
+  const el=document.getElementById('side'); if(!el) return;
+  const years=[...new Set(L.map(p=>p.year))];
+  const items=years.map(y=>`<div class="yr-g"><h3>${y}</h3>${L.filter(p=>p.year===y).map(p=>{const x=tinfo(p.tier);
+    return `<a class="ti${p.id===cur?' on':''}" href="#p-${p.id}" style="--c:${x.c}"${p.id===cur?' aria-current="page"':''}><i aria-hidden="true"></i><span class="tt">${esc(p.title)}${EXTRA[p.id]?'<b class="dd" title="자세히 정리한 문제">자료</b>':''}</span><span class="no">${p.id}</span></a>`}).join('')}</div>`).join('');
+  const open=matchMedia('(min-width: 961px)').matches||el.dataset.open==='1';
+  el.innerHTML=`<a class="brand" href="#"><b>${esc(SITE.owner)}</b><span>출제한 알고리즘 문제</span></a>
+    <details class="toc"${open?' open':''}><summary>문제 목차 <span>${L.length}</span></summary><div class="toc-body">${items}</div></details>
+    <div class="side-foot"><a href="https://www.acmicpc.net/user/${SITE.boj}">BOJ</a><a href="https://codeforces.com/profile/${SITE.codeforces}">Codeforces</a><a href="https://github.com/${SITE.repo}">GitHub</a></div>`;
+  el.querySelector('details').addEventListener('toggle',e=>{el.dataset.open=e.target.open?'1':'0'});
+}
 function home(){
   const lvs=Array.from({length:30},()=>[]);
   P.slice().sort((a,b)=>a.id-b.id).forEach(p=>lvs[tinfo(p.tier).lv].push(p));
@@ -526,17 +624,15 @@ function detail(p,tab){
   const co=p.authors.filter(a=>a!=='dohoon');
   app.innerHTML=`<article class="detail">
     <a class="back" href="#">← 전체 문제</a>
-    <header class="dh" style="--c:${x.c}">
-      <div><p class="src">${esc(p.source)}</p><h1>${esc(p.title)}</h1></div>
-      ${badge(p.tier)}
+    <header class="ph${x.i===3?' light':''}" style="--c:${x.c}">
+      <div class="ph-letter" aria-hidden="true">${esc(p.letter)}</div>
+      <div class="ph-main">
+        <p class="src">${esc(p.source)}</p>
+        <h1>${esc(p.title)}</h1>
+        <p class="lim"><span>시간 제한 <b>${esc(p.time.replace(/\s*\(.*\)/,''))}</b></span><span>메모리 제한 <b>${esc(p.mem.replace(/\s*\(.*\)/,''))}</b></span></p>
+      </div>
+      <div class="ph-tier">${badge(p.tier)}<span>${x.label}</span></div>
     </header>
-    <dl class="facts">
-      <div><dt>BOJ 번호</dt><dd>${p.id}</dd></div>
-      <div><dt>시간 제한</dt><dd>${esc(p.time.replace(/\s*\(.*\)/,''))}</dd></div>
-      <div><dt>메모리 제한</dt><dd>${esc(p.mem.replace(/\s*\(.*\)/,''))}</dd></div>
-      <div><dt>해결</dt><dd>${fmt(p.solvers)}명</dd></div>
-      <div><dt>정답 비율</dt><dd>${esc(p.ratio)}</dd></div>
-    </dl>
     ${E?`<nav class="tabs" aria-label="문제 자료">${E.tabs.map(t=>`<a href="#p-${p.id}${t.id==='statement'?'':'-'+t.id}"${t.id===tab?' aria-current="page"':''}>${t.label}</a>`).join('')}</nav>`:''}
     ${tab!=='statement'?`<div class="wide">${E.tabs.find(t=>t.id===tab).html}</div>`:`<div class="body">
       <div class="sheet st">${secs}${smp}</div>
@@ -544,7 +640,7 @@ function detail(p,tab){
         <a class="go" href="https://www.acmicpc.net/problem/${p.id}">BOJ에서 풀어보기</a>
         <a class="go alt" href="https://solved.ac/search?query=${p.id}">solved.ac에서 보기</a>
         ${p.package?`<a class="go alt" href="https://github.com/${SITE.repo}/tree/main/${p.package}">GitHub에서 패키지 보기</a>`:''}
-        <div class="blkx" style="margin-top:28px"><h4>난이도</h4>${x.label}</div>
+        <dl class="stat"><div><dt>BOJ</dt><dd>${p.id}</dd></div><div><dt>해결</dt><dd>${fmt(p.solvers)}명</dd></div><div><dt>정답 비율</dt><dd>${esc(p.ratio)}</dd></div></dl>
         ${p.tags.filter(g=>g!=='다국어').length?`<div class="blkx"><h4>채점 방식</h4>${p.tags.filter(g=>g!=='다국어').map(esc).join(', ')}</div>`:''}
         <div class="blkx"><h4>${co.length?'공동 출제':'출제'}</h4><div class="ppl">${people(p.authors)}</div></div>
         <div class="blkx"><h4>검수 ${p.reviewers.length}명</h4><div class="ppl">${people(p.reviewers)}</div></div>
@@ -558,6 +654,7 @@ function detail(p,tab){
 function typeset(){if(window.MathJax&&MathJax.typesetPromise){MathJax.typesetClear&&MathJax.typesetClear();MathJax.typesetPromise([app]).catch(()=>{})}}
 function route(){
   const m=location.hash.match(/^#p-(\d+)(?:-([a-z]+))?$/);const p=m&&L.find(q=>q.id==+m[1]);
+  side(p?p.id:null);
   if(p){const same=lastP===p.id;lastP=p.id;detail(p,m[2]);document.title=p.title+' | 김도훈 출제 문제';
     const tb=document.querySelector('.tabs');if(same&&tb){const y=tb.getBoundingClientRect().top+scrollY-16;if(scrollY>y)window.scrollTo(0,y)}else window.scrollTo(0,0)}
   else{lastP=null;home();document.title='김도훈이 출제한 알고리즘 문제'}
