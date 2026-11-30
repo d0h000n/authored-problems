@@ -130,6 +130,12 @@ def main():
     site = rj('data', 'site.json')
     problems = rj('data', 'problems.json')
     by_id = {p['id']: p for p in problems}
+    # brief와 constraints는 HTML로 들어가므로, 수식 안의 "<문자"는 태그로 읽혀 뒤가 잘린다
+    for p in problems:
+        for text in [p.get('brief') or ''] + list(p.get('constraints') or []):
+            for m in re.finditer(r'\$[^$]*\$', text):
+                if re.search(r'<[A-Za-z/!]', m.group(0)):
+                    sys.exit(f'build: problem {p["id"]}: write "<" as "&lt;" in {m.group(0)}')
     # 템플릿이 쓰는 모양으로 펼친다
     flat = []
     for p in problems:
