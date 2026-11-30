@@ -412,6 +412,17 @@ aside .stat dd{margin:0;text-align:right;font-weight:500;font-variant-numeric:ta
 .trail.horiz .lab .nm{font-size:14px;line-height:1.3}
 .trail.horiz .lab .yr{margin-right:5px}
 
+.fgrid{grid-template-columns:repeat(auto-fill,minmax(min(380px,100%),1fr));gap:12px}
+a.fcard{grid-template-columns:150px minmax(0,1fr);align-items:center;text-decoration:none;color:var(--ink);border-left:4px solid var(--c);border-radius:6px;min-height:118px;transition:border-color .15s,box-shadow .15s}
+a.fcard:hover{box-shadow:0 0 0 1px var(--c)}
+a.fcard.nothumb{grid-template-columns:1fr}
+a.fcard .fthumb{align-self:stretch;display:flex;align-items:center;border-right:1px solid var(--faint)}
+a.fcard .fthumb .vz-stage{padding:4px 6px;width:100%}
+a.fcard .fthumb svg{max-height:120px}
+a.fcard .fbody{padding:14px 20px}
+a.fcard h3{font:700 18px/1.35 var(--serif);gap:8px}
+a.fcard:hover h3{text-decoration:underline;text-decoration-color:var(--c);text-underline-offset:4px}
+
 @media (max-width:960px){
   .shell{grid-template-columns:1fr}
   .side{position:static;height:auto;border-right:0;border-bottom:1px solid var(--rule);padding:14px 0 0}
@@ -646,18 +657,13 @@ const FEATURE_JS={};
 function featured(){
   const ids=Object.keys(EXTRA).map(Number).filter(id=>L.some(p=>p.id===id));
   if(!ids.length) return '';
-  const cards=ids.map(id=>{const p=L.find(q=>q.id===id),E=EXTRA[id],F=E.feature||{},x=tinfo(p.tier);
-    return `<article class="fcard${F.thumb?'':' nothumb'}" style="--c:${x.c}">
-      ${F.thumb?`<a class="fthumb" href="#p-${id}-${F.thumb}" aria-label="${esc(p.title)} 풀이 시각화 열기"><div class="vz-stage"><svg data-thumb="${id}" aria-hidden="true"></svg></div></a>`:''}
-      <div class="fbody">
-        <p class="fsrc">${esc(p.contest)}</p>
-        <h3><a href="#p-${id}">${esc(p.title)}</a> ${badge(p.tier)}</h3>
-        <p class="fblurb">${esc(F.blurb||'')}</p>
-        <nav class="ftabs" aria-label="${esc(p.title)} 자료">${E.tabs.map(t=>`<a href="#p-${id}${t.id==='statement'?'':'-'+t.id}">${t.label}</a>`).join('')}</nav>
-      </div>
-    </article>`}).join('');
-  return `<section class="feat${ids.length>1?' multi':''}" aria-labelledby="feat-h">
-    <div class="sec-head"><h2 id="feat-h">자세히 정리한 문제</h2><span>풀이와 채점 자료까지 정리한 문제예요. 하나씩 늘려 갈게요.</span></div>
+  const cards=ids.map(id=>{const p=L.find(q=>q.id===id),F=EXTRA[id].feature||{},x=tinfo(p.tier);
+    return `<a class="fcard${F.thumb?'':' nothumb'}" href="#p-${id}" style="--c:${x.c}">
+      ${F.thumb?`<div class="fthumb"><div class="vz-stage"><svg data-thumb="${id}" aria-hidden="true"></svg></div></div>`:''}
+      <div class="fbody"><p class="fsrc">${esc(p.contest)}</p><h3>${esc(p.title)} ${badge(p.tier)}</h3></div>
+    </a>`}).join('');
+  return `<section class="feat" aria-labelledby="feat-h">
+    <div class="sec-head"><h2 id="feat-h">자세히 정리한 문제</h2><span>풀이와 채점 자료까지 정리했어요.</span></div>
     <div class="fgrid">${cards}</div>
   </section>`;
 }
