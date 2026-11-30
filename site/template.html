@@ -401,6 +401,17 @@ aside .stat dd{margin:0;text-align:right;font-weight:500;font-variant-numeric:ta
 .shape figcaption{flex-direction:column;gap:0;font-size:12.5px}
 .wide h2{font:700 18px var(--serif);letter-spacing:-.01em}
 
+.trail.horiz .lab{width:var(--w);left:calc(var(--w) / -2);align-items:center;text-align:center}
+.trail.horiz .stop.U .lab{top:auto;bottom:22px}
+.trail.horiz .stop.D .lab{top:22px}
+.trail.horiz .stop.EL .lab{left:-14px;align-items:flex-start;text-align:left}
+.trail.horiz .stop.ER .lab{left:auto;right:-14px;align-items:flex-end;text-align:right}
+.trail.horiz .stop:not(.on){transform:translateX(-10px)}
+.trail.horiz .lab .ct{display:block;font-size:11.5px;line-height:1.45}
+.trail.horiz .lab .ct .tier{margin-right:5px;vertical-align:1px}
+.trail.horiz .lab .nm{font-size:14px;line-height:1.3}
+.trail.horiz .lab .yr{margin-right:5px}
+
 @media (max-width:960px){
   .shell{grid-template-columns:1fr}
   .side{position:static;height:auto;border-right:0;border-bottom:1px solid var(--rule);padding:14px 0 0}
@@ -488,7 +499,7 @@ function home(){
   </section>
   ${featured()}
   <section class="road" aria-labelledby="road-h">
-    <div class="sec-head"><h2 id="road-h">내가 걸어온 길</h2><span>낸 순서대로. 내려가면 길이 이어지고, 점을 누르면 문제로 가요.</span></div>
+    <div class="sec-head"><h2 id="road-h">내가 걸어온 길</h2><span>낸 순서대로. 스크롤하면 길이 이어지고, 점을 누르면 문제로 가요.</span></div>
     <div class="trail" id="trail"></div>
   </section>`;
   drawTrail();
@@ -502,64 +513,86 @@ function drawTrail(){
   const el=document.getElementById('trail'); if(!el) return;
   const W=el.clientWidth; lastW=W;
   const items=L.slice().sort((a,b)=>a.id-b.id);
-  const R=rng(20230211), wide=W>=700, gap=wide?96:108, top=70;
-  const pts=[]; let yy=top;
-  items.forEach((p,i)=>{let x;
-    if(wide){const left=i%2===0;x=left?W*(.31+.13*R()):W*(.56+.13*R());}
-    else x=24+40*R();
-    if(i>0){const c=ALL.filter(q=>HIDE(q.contest)&&q.id>items[i-1].id&&q.id<p.id).length;yy+=gap+c*(wide?24:26);}
-    pts.push({x,y:yy+(R()-.5)*16,p,side:wide?(i%2===0?'L':'R'):'R'})});
-  const P=[[pts[0].x+(wide?W*.12:16),top-70],[pts[0].x+(wide?W*.05:-8),top-34]];
-  pts.forEach((o,i)=>{P.push([o.x,o.y]);const n=pts[i+1];
-    const ny=n?n.y:o.y+gap;
-    if(!n||R()<.75) P.push([wide?W*(.35+.3*R()):18+52*R(),(o.y+ny)/2+(R()-.5)*14]);});
-  const last=pts[pts.length-1];
-  P.push([wide?W*(.4+.2*R()):40,last.y+gap*.95]);
-  const H=last.y+gap;
+  const between=(a,b)=>ALL.filter(q=>HIDE(q.contest)&&q.id>a.id&&q.id<b.id);
+  const R=rng(20230211), wide=W>=700;
+  const pts=[]; let P, H, lw;
+  if(wide){
+    // 가로 길: 왼쪽에서 오른쪽으로, 정점은 위아래로 번갈아
+    H=470; const mid=H/2, amp=66, x0=40, x1=W-96;
+    const wts=items.map((p,i)=>i?1+.11*between(items[i-1],p).length:0);
+    const tot=wts.reduce((a,b)=>a+b,0); let acc=0;
+    items.forEach((p,i)=>{acc+=wts[i];const up=i%2===0;
+      pts.push({x:x0+(x1-x0)*acc/tot,y:mid+(up?-1:1)*amp*(.55+.45*R()),p,side:up?'U':'D'})});
+    const unit=(x1-x0)/tot;
+    lw=Math.round(Math.min(176,unit*2-16));
+    P=[[0,mid+18],[x0*.5,mid+6]];
+    pts.forEach((o,i)=>{P.push([o.x,o.y]);const n=pts[i+1];
+      if(n) P.push([(o.x+n.x)/2+(R()-.5)*(n.x-o.x)*.2,mid+(R()-.5)*amp*.7]);});
+    P.push([W-20,mid+(R()-.5)*30],[W+30,mid]);
+  }else{
+    const gap=108, top=70; let yy=top;
+    items.forEach((p,i)=>{const x=24+40*R();
+      if(i>0) yy+=gap+between(items[i-1],p).length*26;
+      pts.push({x,y:yy+(R()-.5)*16,p,side:'R'})});
+    P=[[pts[0].x+16,top-70],[pts[0].x-8,top-34]];
+    pts.forEach((o,i)=>{P.push([o.x,o.y]);const n=pts[i+1];const ny=n?n.y:o.y+gap;
+      if(!n||R()<.75) P.push([18+52*R(),(o.y+ny)/2+(R()-.5)*14]);});
+    const last=pts[pts.length-1]; P.push([40,last.y+gap*.95]); H=last.y+gap;
+    lw=Math.max(160,W-110);
+  }
   const d=smooth(P);
   let prevYear=0;
-  const lw=wide?Math.round(Math.min(W*.36,380)):Math.max(160,W-110);
   const stops=pts.map((o,i)=>{const p=o.p,x=tinfo(p.tier),yr=p.year,ny=yr!==prevYear;prevYear=yr;
-    const side=o.side;
-    return `<a class="stop ${side}" data-y="${o.y}" href="#p-${p.id}" style="left:${o.x}px;top:${o.y}px;--c:${x.c};--w:${lw}px">
-      <span class="hit"></span><span class="lab"><span class="nm">${ny?`<b class="yr">${yr}</b>`:''}${esc(p.title)}</span><span class="ct">${side==='L'?esc(p.contest)+badge(p.tier):badge(p.tier)+esc(p.contest)}</span></span></a>`}).join('');
+    const edge=wide&&i===0?' EL':'';
+    return `<a class="stop ${o.side}${edge}" data-x="${o.x}" data-y="${o.y}" href="#p-${p.id}" style="left:${o.x}px;top:${o.y}px;--c:${x.c};--w:${lw}px">
+      <span class="hit"></span><span class="lab"><span class="nm">${ny?`<b class="yr">${yr}</b>`:''}${esc(p.title)}</span><span class="ct">${badge(p.tier)}${esc(p.contest)}</span></span></a>`}).join('');
   el.style.height=H+'px';
+  el.classList.toggle('horiz',wide);
   el.innerHTML=`<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" aria-hidden="true">
     <defs><mask id="reveal" maskUnits="userSpaceOnUse" x="-50" y="-200" width="${W+100}" height="${H+400}"><path id="rv" d="${d}" fill="none" stroke="#fff" stroke-width="34" stroke-linecap="round"/></mask></defs>
     <path class="ghost" d="${d}"/>
     <g mask="url(#reveal)"><path class="road-bed" d="${d}"/><path class="road-line" d="${d}"/></g>
-    ${pts.map((o,i)=>`<circle class="dot" data-y="${o.y}" cx="${o.x}" cy="${o.y}" r="13" fill="${tinfo(o.p.tier).c}"/>`).join('')}
+    ${pts.map(o=>`<circle class="dot" data-x="${o.x}" data-y="${o.y}" cx="${o.x}" cy="${o.y}" r="13" fill="${tinfo(o.p.tier).c}"/>`).join('')}
     <circle class="walker" r="7" cx="0" cy="0"/>
   </svg>${stops}`;
   const rv=el.querySelector('#rv'), len=rv.getTotalLength(), S=[];
   for(let i=0;i<=1200;i++){const q=rv.getPointAtLength(len*i/1200);S.push([q.y,len*i/1200,q.x])}
   const lenAt=o=>{let best=0,bd=1e18;S.forEach(s=>{const dd=(s[2]-o.x)**2+(s[0]-o.y)**2;if(dd<bd){bd=dd;best=s[1]}});return best};
   const Ls=pts.map(lenAt);
-  const all=ALL; let minis='';
+  let minis='';
   for(let k=0;k<pts.length-1;k++){
-    const between=all.filter(p=>HIDE(p.contest)&&p.id>pts[k].p.id&&p.id<pts[k+1].p.id);
-    between.forEach((p,j)=>{const q=rv.getPointAtLength(Ls[k]+(Ls[k+1]-Ls[k])*(j+1)/(between.length+1));
-      minis+=`<span class="mini" tabindex="0" data-y="${q.y}" style="left:${q.x}px;top:${q.y}px;--c:${tinfo(p.tier).c}" aria-label="${esc(p.title)}"><span class="tip">${esc(p.title)}</span></span>`;});
+    const bw=between(pts[k].p,pts[k+1].p);
+    bw.forEach((p,j)=>{const q=rv.getPointAtLength(Ls[k]+(Ls[k+1]-Ls[k])*(j+1)/(bw.length+1));
+      minis+=`<span class="mini" tabindex="0" data-x="${q.x}" data-y="${q.y}" style="left:${q.x}px;top:${q.y}px;--c:${tinfo(p.tier).c}" aria-label="${esc(p.title)}"><span class="tip">${esc(p.title)}</span></span>`;});
   }
   el.insertAdjacentHTML('beforeend',minis);
   rv.style.strokeDasharray=len+' '+(len+10);
-  trail={el,rv,len,S,H,walker:el.querySelector('.walker'),marks:[...el.querySelectorAll('[data-y]')],shown:-1};
+  trail={el,rv,len,S,H,W,horiz:wide,walker:el.querySelector('.walker'),marks:[...el.querySelectorAll('[data-y]')],shown:-1};
   progress(true);
 }
 function progress(){
   if(!trail||!document.body.contains(trail.el)) return;
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   const r=trail.el.getBoundingClientRect();
-  let y=reduce?1e9:innerHeight*.78-r.top;
-  if(innerHeight+scrollY>=document.documentElement.scrollHeight-4) y=1e9;
-  let k=trail.S.findIndex(s=>s[0]>y); if(k<0)k=trail.S.length-1;
-  const s=trail.S[Math.max(0,k)], L0=y>=1e9?trail.len:Math.max(0,s[1]);
+  const atEnd=innerHeight+scrollY>=document.documentElement.scrollHeight-4;
+  let L0;
+  if(trail.horiz){
+    // 길 윗부분이 화면 아래 90%에 닿으면 시작, 30%까지 올라오면 끝까지 그린다
+    const f=reduce||atEnd?1:Math.min(1,Math.max(0,(innerHeight*.9-r.top)/(innerHeight*.6)));
+    const X=f*trail.W;
+    let k=trail.S.findIndex(s=>s[2]>X); if(k<0)k=trail.S.length-1;
+    L0=f>=1?trail.len:Math.max(0,trail.S[k][1]);
+  }else{
+    const y=reduce||atEnd?1e9:innerHeight*.78-r.top;
+    let k=trail.S.findIndex(s=>s[0]>y); if(k<0)k=trail.S.length-1;
+    L0=y>=1e9?trail.len:Math.max(0,trail.S[k][1]);
+  }
   if(Math.abs(L0-trail.shown)<.5) return; trail.shown=L0;
   trail.rv.style.strokeDashoffset=trail.len-L0;
-  const q=trail.rv.getPointAtLength(L0);
+  const q=trail.rv.getPointAtLength(L0), full=L0>=trail.len-2;
   trail.walker.setAttribute('cx',q.x);trail.walker.setAttribute('cy',q.y);
-  trail.walker.style.opacity=L0<=2||L0>=trail.len-2?0:1;
-  trail.marks.forEach(m=>m.classList.toggle('on',+m.dataset.y<=q.y+4||L0>=trail.len-2));
+  trail.walker.style.opacity=L0<=2||full?0:1;
+  trail.marks.forEach(m=>m.classList.toggle('on',full||(trail.horiz?+m.dataset.x<=q.x+4:+m.dataset.y<=q.y+4)));
 }
 let ticking=false;
 window.addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(()=>{ticking=false;progress()})}},{passive:true});
