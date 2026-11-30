@@ -35,11 +35,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--dt);outline-offset:
 .hero p b{color:var(--ink);font-weight:500}
 
 /* list */
-.sec-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:14px}
-.sec-head h2{font-size:15px;font-weight:500;margin:0}
-.sec-head span{font-size:13px;color:var(--muted);text-align:right}
-.road{margin:40px 0 0;padding:22px 0 0;border-top:1px solid var(--rule)}
-.road .sec-head h2{font-size:21px;font-weight:700;letter-spacing:-.01em}
+.road{margin:40px 0 0}
 .trail{position:relative;margin-top:8px}
 .trail svg{position:absolute;inset:0;overflow:visible}
 .ghost{fill:none;stroke:#C9D0D8;stroke-width:3;stroke-linecap:round;stroke-dasharray:.5 11}
@@ -179,33 +175,6 @@ details.orig-full .st section:first-child h2{margin-top:24px}
 .vz-stage text.sm{font-size:8px}
 .lg.link{border-radius:0;height:0;border-top:2.5px solid var(--dt);width:18px}
 
-.feat{margin:28px 0 0}
-.feat .sec-head h2{font-size:21px;font-weight:700;letter-spacing:-.01em}
-.fgrid{display:grid;gap:16px}
-.fcard{display:grid;grid-template-columns:380px minmax(0,1fr);background:var(--sheet);border:1px solid var(--rule);border-top:3px solid var(--c);border-radius:8px;overflow:hidden}
-.feat.multi .fgrid{grid-template-columns:repeat(auto-fill,minmax(520px,1fr))}
-.feat.multi .fcard{grid-template-columns:220px minmax(0,1fr);align-content:start}
-.fcard.nothumb{grid-template-columns:1fr}
-.feat.multi .fbody{justify-content:flex-start}
-.fthumb{display:block;background:linear-gradient(180deg,#F7F9FB,#EEF2F6);border-right:1px solid var(--faint)}
-.fthumb .vz-stage{background:transparent;border:0;padding:6px 10px 0;pointer-events:none}
-.fthumb svg{width:100%;height:auto;display:block;max-height:250px}
-.fbody{padding:20px 26px;display:flex;flex-direction:column;justify-content:center}
-.fsrc{font-size:12px;color:var(--muted);margin:0 0 4px}
-.fcard h3{font-size:21px;line-height:1.3;letter-spacing:-.015em;margin:0;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.fcard h3 a{text-decoration:none}
-.fcard h3 a:hover{text-decoration:underline;text-decoration-color:var(--c);text-underline-offset:4px}
-.fblurb{font-size:13px;line-height:1.65;color:var(--muted);margin:10px 0 14px;max-width:62ch}
-.ftabs{display:flex;flex-wrap:wrap;gap:6px}
-.ftabs a{font-size:12px;font-weight:500;text-decoration:none;padding:4px 10px;border:1px solid var(--rule);border-radius:999px;color:var(--ink);background:var(--paper)}
-.ftabs a:hover{border-color:var(--ink)}
-@media (max-width:820px){
-  .fcard{grid-template-columns:1fr}
-  .fthumb{border-right:0;border-bottom:1px solid var(--faint)}
-  .fbody{padding:20px}
-  .fcard h3{font-size:21px}
-  .feat.multi .fgrid{grid-template-columns:1fr}
-}
 @media (max-width:820px){.viz{grid-template-columns:1fr}.vz-p{min-height:0}}
 @media (max-width:820px){
   .flow{grid-template-columns:1fr 1fr}
@@ -302,8 +271,6 @@ footer .flinks{display:flex;gap:16px}
 @media (max-width:820px){
   .wrap{padding:0 18px}
   .hero{padding-top:48px}
-  .sec-head{flex-direction:column;gap:4px}
-  .sec-head span{text-align:left}
   .rows a{grid-template-columns:52px 1fr auto;gap:10px}
   .rows .sv{display:none}
   .rows .tt small{display:block;margin:0}
@@ -343,12 +310,31 @@ body{font-size:15px}
 footer{margin:56px 0 0;padding:18px 0 32px}
 
 /* 표지 */
-.hero{padding:44px 0 6px}
+.hero{padding:44px 0 6px;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:56px;align-items:center}
+.deck-stage{position:relative;width:228px;height:296px}
+.deck.solo .deck-stage{width:210px;height:280px}
+.dcard{position:absolute;left:0;top:0;width:210px;height:280px;display:grid;grid-template-rows:minmax(0,1fr) auto;background:var(--paper);border:1px solid var(--rule);border-top:3px solid var(--c);border-radius:6px;overflow:hidden;text-decoration:none;color:var(--ink);transform-origin:50% 85%;transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .3s,box-shadow .15s;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.deck:not(.solo) .dcard:not(.front){pointer-events:none}
+.dcard:hover{box-shadow:0 0 0 1px var(--c)}
+.dcard:hover h3{text-decoration:underline;text-decoration-color:var(--c);text-underline-offset:4px}
+.dcard:focus-visible,.deck-nav button:focus-visible{outline:2px solid var(--dt);outline-offset:2px}
+.dthumb{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;min-height:0;background:linear-gradient(180deg,#F7F9FB,#EEF2F6);border-bottom:1px solid var(--faint)}
+.dthumb .vz-stage{position:absolute;inset:0;background:transparent;border:0;padding:8px 6px;box-sizing:border-box;pointer-events:none;display:flex;align-items:center;justify-content:center}
+.dthumb svg{width:100%;height:100%;display:block}
+.dthumb .ph-letter{width:64px;height:64px;font-size:34px}
+.dcard.light .ph-letter{color:#0B3B2C}
+.dbody{padding:11px 13px 14px}
+.dbody p{font-size:12px;color:var(--muted);margin:0 0 3px}
+.dbody h3{font:700 15px/1.35 var(--sans);margin:0;display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.deck-nav{display:flex;align-items:center;justify-content:space-between;width:210px;margin-top:4px}
+.deck-nav .ct{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.deck-nav .btns{display:flex;gap:6px}
+.deck-nav button{width:32px;height:32px;padding:0;border-radius:50%;border:1px solid var(--rule);background:var(--paper);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+.deck-nav button:hover{border-color:var(--ink)}
+@media (prefers-reduced-motion:reduce){.dcard{transition:none}}
+@media (max-width:960px){.hero{grid-template-columns:1fr;row-gap:28px}}
 .hero h1{font:700 clamp(26px,2.6vw,34px)/1.3 var(--sans);letter-spacing:-.02em}
 .hero p{font-size:15px}
-.feat .sec-head h2,.road .sec-head h2{font:700 21px var(--sans);letter-spacing:-.01em}
-.fcard{border-top-width:0;border-left:4px solid var(--c);border-radius:6px;grid-template-columns:340px minmax(0,1fr)}
-.fcard h3{font:700 21px/1.3 var(--sans)}
 
 /* 문제 페이지 머리 */
 .detail{padding:34px 0 0}
@@ -389,18 +375,6 @@ aside .stat dd{margin:0;text-align:right;font-weight:500;font-variant-numeric:ta
 .trail.horiz .lab .nm{font-size:13px;line-height:1.3}
 .trail.horiz .lab .yr{margin-right:5px}
 
-.fgrid{grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
-a.fcard{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto;aspect-ratio:3/4;text-decoration:none;color:var(--ink);border-left:1px solid var(--rule);border-top:3px solid var(--c);border-radius:6px;transition:box-shadow .15s}
-a.fcard:hover{box-shadow:0 0 0 1px var(--c)}
-a.fcard.nothumb{grid-template-columns:1fr}
-a.fcard .fthumb{display:flex;align-items:center;justify-content:center;border-right:0;border-bottom:1px solid var(--faint);min-height:0}
-a.fcard .fthumb .vz-stage{padding:8px 6px;width:100%;height:100%;box-sizing:border-box;display:flex;align-items:center;justify-content:center}
-a.fcard .fthumb svg{width:100%;height:100%;max-height:none}
-a.fcard .fthumb .ph-letter{width:72px;height:72px;font-size:40px}
-a.fcard.light .ph-letter{color:#0B3B2C}
-a.fcard .fbody{padding:12px 14px 16px}
-a.fcard h3{font:700 17px/1.35 var(--sans);gap:8px}
-a.fcard:hover h3{text-decoration:underline;text-decoration-color:var(--c);text-underline-offset:4px}
 
 @media (max-width:960px){
   .shell{grid-template-columns:1fr}
@@ -421,9 +395,6 @@ a.fcard:hover h3{text-decoration:underline;text-decoration-color:var(--c);text-u
   .ph-tier{grid-column:1/-1;flex-direction:row;align-items:center}
   .body{grid-template-columns:1fr}
   .sheet{padding:20px}
-  .fcard{grid-template-columns:1fr}
-  .fgrid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
-  a.fcard h3{font-size:15px}
   .shapes{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 </style>
@@ -477,13 +448,13 @@ function home(){
     <h1>제가 출제한 알고리즘 문제 ${P.length}개를 모았습니다.</h1>
     <p>고등학교 교내 대회부터 대학 연합 대회, KAIST ICPC 모의대회와 Petrozavodsk 캠프까지 <b>${allContests}개 대회</b>에 문제를 냈고, 지금까지 <b>${fmt(totalSolvers)}명</b>이 풀었습니다. 브론즈부터 루비까지, 그중 다이아몬드 이상이 ${hi}문제입니다.</p>
     </div>
+    ${deck()}
   </section>
-  ${featured()}
-  <div class="road-pin" id="roadpin"><section class="road" aria-labelledby="road-h">
-    <div class="sec-head"><h2 id="road-h">내가 걸어온 길</h2><span>낸 순서대로. 스크롤하면 길이 이어지고, 점을 누르면 문제로 가요.</span></div>
+  <div class="road-pin" id="roadpin"><section class="road" aria-label="내가 걸어온 길">
     <div class="trail" id="trail"></div>
   </section></div>`;
   drawTrail();
+  initDeck();
   document.querySelectorAll('svg[data-thumb]').forEach(s=>{const F=FEATURE_JS[s.dataset.thumb];if(F&&F.thumb)F.thumb(s)});
 }
 let lastW=0, trail=null;
@@ -613,17 +584,50 @@ function drawKStrip(rows,tests){
 }
 const FEATURE_JS={};
 /*FEATURE_SCRIPTS*/
-function featured(){
+function deck(){
   const ids=Object.keys(EXTRA).map(Number).filter(id=>L.some(p=>p.id===id));
   if(!ids.length) return '';
+  const many=ids.length>1;
   const cards=ids.map(id=>{const p=L.find(q=>q.id===id),F=EXTRA[id].feature||{},x=tinfo(p.tier);
-    return `<a class="fcard${x.i===3?' light':''}" href="#p-${id}" style="--c:${x.c}">
-      ${F.thumb?`<div class="fthumb"><div class="vz-stage"><svg data-thumb="${id}" aria-hidden="true"></svg></div></div>`:`<div class="fthumb"><span class="ph-letter" aria-hidden="true">${esc(p.letter)}</span></div>`}
-      <div class="fbody"><p class="fsrc">${esc(p.contest)}</p><h3>${esc(p.title)} ${badge(p.tier)}</h3></div>
+    return `<a class="dcard${x.i===3?' light':''}" href="#p-${id}" style="--c:${x.c}" draggable="false">
+      <div class="dthumb">${F.thumb?`<div class="vz-stage"><svg data-thumb="${id}" aria-hidden="true"></svg></div>`:`<span class="ph-letter" aria-hidden="true">${esc(p.letter)}</span>`}</div>
+      <div class="dbody"><p>${esc(p.contest)}</p><h3>${esc(p.title)} ${badge(p.tier)}</h3></div>
     </a>`}).join('');
-  return `<section class="feat" aria-label="자세히 정리한 문제">
-    <div class="fgrid">${cards}</div>
-  </section>`;
+  const chev=d=>`<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="${d}" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  return `<div class="deck${many?'':' solo'}" role="group" aria-roledescription="카드 더미" aria-label="자세히 정리한 문제">
+    <div class="deck-stage">${cards}</div>
+    ${many?`<div class="deck-nav"><span class="ct" aria-live="polite"></span><span class="btns"><button type="button" data-d="-1" aria-label="이전 카드">${chev('M10 3 5 8l5 5')}</button><button type="button" data-d="1" aria-label="다음 카드">${chev('M6 3l5 5-5 5')}</button></span></div>`:''}
+  </div>`;
+}
+// 카드 더미: 맨 위 장을 옆으로 밀거나 다음 버튼·→ 키를 누르면 맨 아래로 들어간다
+let deckAbort=null;
+function initDeck(){
+  if(deckAbort) deckAbort.abort();
+  const dk=document.querySelector('.deck'); if(!dk||dk.classList.contains('solo')) return;
+  deckAbort=new AbortController(); const sig={signal:deckAbort.signal};
+  const cs=[...dk.querySelectorAll('.dcard')], n=cs.length, ct=dk.querySelector('.ct');
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let ord=cs.map((_,i)=>i), busy=false;
+  const render=()=>{ord.forEach((ci,k)=>{const c=cs[ci];c.style.zIndex=n-k;c.style.opacity=k<3?1:0;
+      c.style.transform=`translate(${k*9}px,${k*7}px) rotate(${k*2.5}deg)`;
+      c.classList.toggle('front',k===0);c.tabIndex=k===0?0:-1;c.setAttribute('aria-hidden',k===0?'false':'true')});
+    ct.textContent=`${ord[0]+1} / ${n}`};
+  const go=(d,dir=1)=>{if(busy)return;
+    if(d>0){busy=true;const c=cs[ord[0]];c.style.transform=`translate(${dir*240}px,-12px) rotate(${dir*14}deg)`;c.style.opacity=0;
+      setTimeout(()=>{ord.push(ord.shift());render();busy=false},reduce?0:220)}
+    else{ord.unshift(ord.pop());render()}};
+  dk.querySelectorAll('.deck-nav button').forEach(b=>b.addEventListener('click',()=>go(+b.dataset.d),sig));
+  dk.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){go(1);e.preventDefault()}else if(e.key==='ArrowLeft'){go(-1);e.preventDefault()}},sig);
+  let sx=null,dx=0,moved=false,pid=null;
+  dk.querySelector('.deck-stage').addEventListener('pointerdown',e=>{const c=e.target.closest('.dcard.front');if(!c||busy)return;
+    sx=e.clientX;dx=0;moved=false;pid=e.pointerId;c.style.transition='none'},sig);
+  window.addEventListener('pointermove',e=>{if(sx===null||e.pointerId!==pid)return;dx=e.clientX-sx;if(Math.abs(dx)>4)moved=true;
+    cs[ord[0]].style.transform=`translate(${dx}px,0) rotate(${dx/16}deg)`},sig);
+  const up=e=>{if(sx===null||e.pointerId!==pid)return;sx=null;cs[ord[0]].style.transition='';
+    if(Math.abs(dx)>60) go(1,dx>0?1:-1); else render()};
+  window.addEventListener('pointerup',up,sig); window.addEventListener('pointercancel',up,sig);
+  dk.addEventListener('click',e=>{if(moved){e.preventDefault();moved=false}},{capture:true,signal:deckAbort.signal});
+  render();
 }
 function people(arr){return arr.map(u=>`<a href="https://www.acmicpc.net/user/${encodeURIComponent(u)}">${esc(u)}</a>`).join(', ')}
 function detail(p,tab){
