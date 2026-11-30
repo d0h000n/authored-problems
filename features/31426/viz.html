@@ -1,0 +1,30 @@
+<p class="lead">메인 솔루션이 실제로 하는 일을 작은 트리에서 한 단계씩 따라간다. 그림 속 계산은 메인 솔루션 코드를 그대로 옮긴 것이다. 정점이 30개 이하면 따로 처리하는 분기로 빠지므로, 일반 풀이가 보이도록 정점 42개로 그렸다.</p>
+<p>층으로 보기에서는 센트로이드 분해의 깊이마다 층을 하나씩 쌓았다. 맨 위 층은 트리 전체이고, 아래로 갈수록 위 층의 센트로이드를 지우고 남은 조각이다. 각 정점은 자기가 센트로이드가 되는 층에 번호와 색을 달고 나타나며, 층 사이 선은 부모 센트로이드와 자식 센트로이드를 잇는다. 풀이는 이 층을 따라 한 칸씩 내려간다.</p>
+<div id="viz" class="viz" tabindex="0">
+  <div class="vz-left">
+    <div class="vz-mode" role="group" aria-label="보기 방식"><button class="seg" data-m="layer">층으로 보기</button><button class="seg" data-m="flat">평면으로 보기</button><span class="vz-hint"></span></div>
+    <div class="vz-stage"><svg role="img" aria-label="트리 위에서 풀이가 진행되는 모습"></svg></div>
+  </div>
+  <div class="vz-side">
+    <div class="vz-run"></div>
+    <div class="vz-bar"><i></i></div>
+    <h3 class="vz-h"></h3>
+    <p class="vz-p"></p>
+    <div class="vz-ctl">
+      <button data-a="prev">이전</button><button data-a="next" class="pri">다음</button>
+    </div>
+    <div class="vz-ctl2"><button data-a="reset">처음으로</button><button data-a="new">다른 트리</button></div>
+    <ul class="vz-legend">
+      <li><span class="lg one"></span>색 1</li>
+      <li><span class="lg zero"></span>색 0</li>
+      <li><span class="lg target"></span>목표 정점</li>
+      <li><span class="lg cur"></span>지금 보는 센트로이드</li>
+      <li><span class="lg on"></span>"켜짐" 표시</li>
+      <li><span class="lg off"></span>"꺼짐" 표시</li>
+      <li><span class="lg cand"></span>갈래의 센트로이드</li>
+      <li><span class="lg flip"></span>이번에 뒤집은 정점</li>
+      <li><span class="lg link"></span>내려가는 층 사이 연결</li>
+    </ul>
+    <p class="cap">흐린 부분은 지금 단계에서 보지 않는 정점이다. 방향키로도 넘길 수 있다.</p>
+  </div>
+</div>

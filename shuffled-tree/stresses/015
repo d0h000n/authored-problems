@@ -1,0 +1,1 @@
+{"id":"c27228280b8e3a37f0498b5206bf21cc","index":15,"scriptPattern":"generator -menu\u003dsemi_linear -pieces\u003d1","inputFile":"stdin","outputFile":"stdout","memoryLimit":1024,"timeLimit":5000,"totalTimeLimit":120000,"solutionNames":["dohoon-mcs_with_validator.cpp","find_for_bigk_cs.cpp"],"description":"","solutionNamesUid":"","ignoreValidators":true}

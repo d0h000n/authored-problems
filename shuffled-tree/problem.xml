@@ -1,0 +1,231 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<problem revision="98" short-name="shuffled-tree" url="https://polygon.codeforces.com/p0MtXFt/dohoon/shuffled-tree">
+    <names>
+        <name language="korean" value="섞인 트리에서 정점 찾기"/>
+    </names>
+    <statements>
+        <statement charset="UTF-8" language="korean" mathjax="true" path="statements/korean/problem.tex" type="application/x-tex"/>
+        <statement charset="UTF-8" language="korean" mathjax="true" path="statements/.html/korean/problem.html" type="text/html"/>
+    </statements>
+    <judging cpu-name="Intel(R) Core(TM) i3-8100 CPU @ 3.60GHz" cpu-speed="3600" input-file="" output-file="" run-count="2">
+        <testset name="tests">
+            <time-limit>10000</time-limit>
+            <memory-limit>1073741824</memory-limit>
+            <test-count>85</test-count>
+            <input-path-pattern>tests/%02d</input-path-pattern>
+            <answer-path-pattern>tests/%02d.a</answer-path-pattern>
+            <tests>
+                <test method="manual" sample="true"/>
+                <test cmd="generator -menu=semi_linear -pieces=1 9107f579dd550e7cc934bd0e99bbbe29" method="generated"/>
+                <test cmd="generator -menu=semi_linear -pieces=1 bf2d1b23b14c1190ddef5c98e24c5dfa" method="generated"/>
+                <test cmd="generator -menu=semi_linear -pieces=1 185390bf54e9f07de83499a6913fb112" method="generated"/>
+                <test cmd="generator -menu=semi_linear -pieces=1 c298f2dd04da1f3f7d4ee8752c155a3e" method="generated"/>
+                <test cmd="generator -menu=linear -pieces=1" method="generated"/>
+                <test cmd="generator -menu=linear -pieces=2" method="generated"/>
+                <test cmd="generator -menu=linear -pieces=3" method="generated"/>
+                <test cmd="generator -menu=linear -pieces=10" method="generated"/>
+                <test cmd="generator -menu=linear -pieces=100" method="generated"/>
+                <test cmd="generator -menu=binary -pieces=1" method="generated"/>
+                <test cmd="generator -menu=binary -pieces=2" method="generated"/>
+                <test cmd="generator -menu=binary -pieces=3" method="generated"/>
+                <test cmd="generator -menu=binary -pieces=10" method="generated"/>
+                <test cmd="generator -menu=binary -pieces=100" method="generated"/>
+                <test cmd="generator -menu=three_legs -pieces=1" method="generated"/>
+                <test cmd="generator -menu=three_legs -pieces=2" method="generated"/>
+                <test cmd="generator -menu=three_legs -pieces=3" method="generated"/>
+                <test cmd="generator -menu=three_legs -pieces=10" method="generated"/>
+                <test cmd="generator -menu=three_legs -pieces=100" method="generated"/>
+                <test cmd="generator -menu=semi_linear -pieces=1" method="generated"/>
+                <test cmd="generator -menu=semi_linear -pieces=2" method="generated"/>
+                <test cmd="generator -menu=semi_linear -pieces=3" method="generated"/>
+                <test cmd="generator -menu=semi_linear -pieces=10" method="generated"/>
+                <test cmd="generator -menu=semi_linear -pieces=100" method="generated"/>
+                <test cmd="generator -menu=full_degree -pieces=1" method="generated"/>
+                <test cmd="generator -menu=full_degree -pieces=2" method="generated"/>
+                <test cmd="generator -menu=full_degree -pieces=3" method="generated"/>
+                <test cmd="generator -menu=full_degree -pieces=10" method="generated"/>
+                <test cmd="generator -menu=full_degree -pieces=100" method="generated"/>
+                <test cmd="generator -menu=random -pieces=1" method="generated"/>
+                <test cmd="generator -menu=random -pieces=2" method="generated"/>
+                <test cmd="generator -menu=random -pieces=3" method="generated"/>
+                <test cmd="generator -menu=random -pieces=10" method="generated"/>
+                <test cmd="generator -menu=random -pieces=100" method="generated"/>
+                <test cmd="generator -menu=omakase -pieces=30" method="generated"/>
+                <test cmd="generator -menu=omakase -pieces=70" method="generated"/>
+                <test cmd="fixed_root_gen -menu=linear -weight=0" method="generated"/>
+                <test cmd="fixed_root_gen -menu=linear -weight=5" method="generated"/>
+                <test cmd="fixed_root_gen -menu=linear -weight=-5" method="generated"/>
+                <test cmd="fixed_root_gen -menu=semi_linear -weight=0" method="generated"/>
+                <test cmd="fixed_root_gen -menu=semi_linear -weight=5" method="generated"/>
+                <test cmd="fixed_root_gen -menu=semi_linear -weight=-5" method="generated"/>
+                <test cmd="fixed_root_gen -menu=three_legs -weight=0" method="generated"/>
+                <test cmd="fixed_root_gen -menu=three_legs -weight=5" method="generated"/>
+                <test cmd="fixed_root_gen -menu=three_legs -weight=-5" method="generated"/>
+                <test cmd="centroid_semi_linear -menu=semi_linear -weight=0" method="generated"/>
+                <test cmd="centroid_semi_linear -menu=semi_linear -weight=5" method="generated"/>
+                <test cmd="centroid_semi_linear -menu=semi_linear -weight=-10" method="generated"/>
+                <test method="manual"/>
+                <test cmd="gen_binkill -n=524287 -bm=0" method="generated"/>
+                <test cmd="gen_binkill -n=524287 -bm=1" method="generated"/>
+                <test cmd="gen_binkill -n=524287 -bm=2" method="generated"/>
+                <test cmd="gen_binkill -n=524287 -bm=3" method="generated"/>
+                <test cmd="gen_binkill -n=524287 -bm=4" method="generated"/>
+                <test cmd="gen_binkill -n=524287 -bm=5" method="generated"/>
+                <test cmd="gen_binkill -n=524287 -bm=6" method="generated"/>
+                <test cmd="gen_binkill -n=524287 -bm=7" method="generated"/>
+                <test cmd="gen_binkill -n=524287 -bm=8" method="generated"/>
+                <test cmd="gen_binkill -n=524287 -bm=9" method="generated"/>
+                <test cmd="gen_binkill -n=524287 -bm=10" method="generated"/>
+                <test cmd="gen_binkill -n=524287 -bm=11" method="generated"/>
+                <test cmd="gen_binkill -n=524287 -bm=12" method="generated"/>
+                <test cmd="gen_binkill -n=524287 -bm=13" method="generated"/>
+                <test cmd="gen_binkill -n=524287 -bm=14" method="generated"/>
+                <test cmd="gen_binkill -n=524287 -bm=15" method="generated"/>
+                <test cmd="gen_doublecent_binkill -t 1 -n=524286 -bm=0" method="generated"/>
+                <test cmd="gen_doublecent_binkill -t 1 -n=524286 -bm=0 -c" method="generated"/>
+                <test cmd="gen_doublecent_binkill -t 1 -n=524286 -bm=1" method="generated"/>
+                <test cmd="gen_doublecent_binkill -t 1 -n=524286 -bm=1 -c" method="generated"/>
+                <test cmd="gen_doublecent_binkill -t 1 -n=524286 -bm=2" method="generated"/>
+                <test cmd="gen_doublecent_binkill -t 1 -n=524286 -bm=2 -c" method="generated"/>
+                <test cmd="gen_doublecent_binkill -t 1 -n=524286 -bm=3" method="generated"/>
+                <test cmd="gen_doublecent_binkill -t 1 -n=524286 -bm=3 -c" method="generated"/>
+                <test cmd="gen_doublecent_binkill -t 1 -n=524286 -bm=4" method="generated"/>
+                <test cmd="gen_doublecent_binkill -t 1 -n=524286 -bm=4 -c" method="generated"/>
+                <test cmd="gen_doublecent_binkill -t 1 -n=524286 -bm=5" method="generated"/>
+                <test cmd="gen_doublecent_binkill -t 1 -n=524286 -bm=5 -c" method="generated"/>
+                <test cmd="gen_doublecent_binkill -t 1 -n=524286 -bm=6" method="generated"/>
+                <test cmd="gen_doublecent_binkill -t 1 -n=524286 -bm=6 -c" method="generated"/>
+                <test cmd="gen_doublecent_binkill -t 1 -n=524286 -bm=7" method="generated"/>
+                <test cmd="gen_doublecent_binkill -t 1 -n=524286 -bm=7 -c" method="generated"/>
+                <test cmd="gen_doublecent_binkill -t 100 -n=8190 -bm=0 -c" method="generated"/>
+                <test cmd="gen_doublecent_binkill -t 100 -n=8190 -bm=1 -c" method="generated"/>
+                <test cmd="gen_doublecent_binkill -t 100 -n=8190 -bm=3 -c" method="generated"/>
+            </tests>
+        </testset>
+    </judging>
+    <files>
+        <resources>
+            <file path="files/olymp.sty"/>
+            <file path="files/problem.tex"/>
+            <file path="files/statements.ftl"/>
+            <file path="files/testlib.h" type="h.g++"/>
+            <file path="files/tree_generators.hpp" type="h.g++"/>
+        </resources>
+        <executables>
+            <executable>
+                <source path="files/centroid_semi_linear.cpp" type="cpp.g++17"/>
+            </executable>
+            <executable>
+                <source path="files/dummy_chkr.cpp" type="cpp.g++17"/>
+            </executable>
+            <executable>
+                <source path="files/fixed_root_gen.cpp" type="cpp.g++17"/>
+            </executable>
+            <executable>
+                <source path="files/gen_binkill.cc" type="cpp.g++17"/>
+            </executable>
+            <executable>
+                <source path="files/gen_doublecent_binkill.cc" type="cpp.g++17"/>
+            </executable>
+            <executable>
+                <source path="files/generator.cpp" type="cpp.g++17"/>
+            </executable>
+            <executable>
+                <source path="files/interactor.cpp" type="cpp.g++17"/>
+            </executable>
+            <executable>
+                <source path="files/validator.cpp" type="cpp.g++17"/>
+            </executable>
+        </executables>
+    </files>
+    <assets>
+        <checker type="testlib">
+            <source path="files/dummy_chkr.cpp" type="cpp.g++17"/>
+            <copy path="check.cpp" type="cpp.g++17"/>
+            <testset>
+                <test-count>5</test-count>
+                <input-path-pattern>files/tests/checker-tests/%02d</input-path-pattern>
+                <output-path-pattern>files/tests/checker-tests/%02d.o</output-path-pattern>
+                <answer-path-pattern>files/tests/checker-tests/%02d.a</answer-path-pattern>
+                <tests>
+                    <test verdict="ok"/>
+                    <test verdict="ok"/>
+                    <test verdict="ok"/>
+                    <test verdict="wrong-answer"/>
+                    <test verdict="presentation-error"/>
+                </tests>
+            </testset>
+        </checker>
+        <interactor>
+            <source path="files/interactor.cpp" type="cpp.g++17"/>
+            <runs>
+                <run>1</run>
+                <run>2</run>
+            </runs>
+        </interactor>
+        <validators>
+            <validator>
+                <source path="files/validator.cpp" type="cpp.g++17"/>
+                <testset>
+                    <test-count>1</test-count>
+                    <input-path-pattern>files/tests/validator-tests/%02d</input-path-pattern>
+                    <tests>
+                        <test verdict="valid"/>
+                    </tests>
+                </testset>
+            </validator>
+        </validators>
+        <solutions>
+            <solution tag="main">
+                <source path="solutions/dohoon-compact_MCS.cpp" type="cpp.g++17"/>
+            </solution>
+            <solution tag="accepted">
+                <source path="solutions/dohoon-mcs_with_validator.cpp" type="cpp.g++17"/>
+            </solution>
+            <solution tag="wrong-answer">
+                <source path="solutions/dohoon-plzplzplzac.cpp" type="cpp.g++17"/>
+            </solution>
+            <solution tag="accepted">
+                <source path="solutions/find_for_bigk_cs.cpp" type="cpp.g++17"/>
+            </solution>
+            <solution tag="wrong-answer">
+                <source path="solutions/less_than_30.cpp" type="cpp.g++17"/>
+            </solution>
+        </solutions>
+    </assets>
+    <properties>
+        <property name="tests-wellformed" value="true"/>
+    </properties>
+    <stresses>
+        <stress-count>21</stress-count>
+        <stress-path-pattern>stresses/%03d</stress-path-pattern>
+        <list>
+            <stress index="21" path="stresses/021"/>
+            <stress index="20" path="stresses/020"/>
+            <stress index="19" path="stresses/019"/>
+            <stress index="18" path="stresses/018"/>
+            <stress index="17" path="stresses/017"/>
+            <stress index="16" path="stresses/016"/>
+            <stress index="15" path="stresses/015"/>
+            <stress index="14" path="stresses/014"/>
+            <stress index="13" path="stresses/013"/>
+            <stress index="12" path="stresses/012"/>
+            <stress index="11" path="stresses/011"/>
+            <stress index="10" path="stresses/010"/>
+            <stress index="9" path="stresses/009"/>
+            <stress index="8" path="stresses/008"/>
+            <stress index="7" path="stresses/007"/>
+            <stress index="6" path="stresses/006"/>
+            <stress index="5" path="stresses/005"/>
+            <stress index="4" path="stresses/004"/>
+            <stress index="3" path="stresses/003"/>
+            <stress index="2" path="stresses/002"/>
+            <stress index="1" path="stresses/001"/>
+        </list>
+    </stresses>
+    <tags>
+        <tag value="24w"/>
+        <tag value="suapc 24winter"/>
+        <tag value="suapc24w"/>
+    </tags>
+</problem>

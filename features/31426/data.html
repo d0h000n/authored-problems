@@ -1,0 +1,31 @@
+<p class="lead">테스트는 85개다. 예제와 직접 만든 1개를 빼면 모두 생성기로 만들었다. 2–49번은 한 입력의 정점 수 합이 제한인 $10^6$을 꽉 채운다. 51–82번은 정점 약 52만 개짜리 트리 하나, 83–85번은 8,190개짜리 트리 100개다. 모든 테스트는 검증기를 통과해야 한다.</p>
+
+<h2>여섯 가지 트리 모양</h2>
+<p>기본 생성기 <code>generator</code>는 <code>tree_generators.hpp</code>의 여섯 모양 중 하나로 트리를 만든다. 아래 그림은 같은 규칙으로 정점 15개만 그린 예시다.</p>
+<div class="shapes"><!--@shapes--></div>
+
+<h2>생성기가 하는 일</h2>
+<ul class="steps">
+<li><b>정점 수 나누기.</b> <code>-pieces</code>개의 트리에 정점 $10^6$개를 무작위로 나눠 준다. 트리마다 최소 33개라서, 생성된 테스트에는 정점 32개 이하인 트리가 없다.</li>
+<li><b>목표 정점.</b> <code>generator</code>는 무작위로 고른다. <code>fixed_root_gen</code>은 모양의 1번 정점, <code>centroid_semi_linear</code>는 가운데 정점, binkill 계열은 깊은 정점이나 센트로이드로 고정한다.</li>
+<li><b>처음 색.</b> <code>rnd.wnext</code>로 0과 1을 치우치게 뽑는다. <code>generator</code>는 트리마다 치우침 정도를 $0, \pm0.1, \pm0.5, \ldots, \pm100$ 순서로 돌려 가며 바꿔서, 거의 다 0인 트리부터 거의 다 1인 트리까지 나온다.</li>
+<li><b>번호 섞기.</b> 정점 번호를 무작위 순열로 바꾸고, 간선 순서와 간선 양끝의 순서도 섞는다.</li>
+</ul>
+
+<h2>binkill 계열: 처음 색에 기대는 풀이 잡기</h2>
+<p>완전 이진 트리에서 색을 힙 번호의 홀짝으로 번갈아 칠한 뒤, 루트와 두 자식(이중 센트로이드 버전은 두 센트로이드)의 색만 비트마스크로 바꿔 모든 조합을 만든다. 목표를 가장 깊은 잎에 두면 센트로이드 경로가 가장 길어져 뒤집을 정점이 많아진다. 솔루션 비교 탭에서 <code>cologne-wa</code>가 테스트 51에서 $K=35$로 떨어진 것이 이 계열이다.</p>
+
+<h2>테스트 목록</h2>
+<div class="tablewrap"><table class="grid"><thead><tr><th>번호</th><th>생성기</th><th>내용</th></tr></thead><tbody><!--@tests-table--></tbody></table></div>
+
+<h2>검증기</h2>
+<p>첫 줄이 <code>first</code>인지, $T\le 100$, $1\le N\le 10^6$, $N$의 합 $\le 10^6$, 자기 간선과 사이클이 없고 연결되어 있는지, 모든 정점의 차수가 3 이하인지 확인한다.</p>
+
+<h2>소스</h2>
+<!--@code files/generator.cpp-->
+<!--@code files/tree_generators.hpp-->
+<!--@code files/fixed_root_gen.cpp-->
+<!--@code files/centroid_semi_linear.cpp-->
+<!--@code files/gen_binkill.cc-->
+<!--@code files/gen_doublecent_binkill.cc-->
+<!--@code files/validator.cpp-->

@@ -1,0 +1,139 @@
+{
+  "handles": {
+    "kukul": "lky7674",
+    "chromate00": "hjroh0315"
+  },
+  "solutions": [
+    {
+      "file": "dohoon-compact_MCS.cpp",
+      "author": "dohoon",
+      "tag": "MAIN",
+      "family": "abs",
+      "desc": "센트로이드 경로를 따라 경로 위 센트로이드는 \"켜짐\", 옆 갈래의 센트로이드는 \"꺼짐\"으로 칠한다. 켜짐의 기준은 전체 색의 XOR 값이다. 정점 30개 이하는 목표만 1로 만드는 식으로 직접 처리한다."
+    },
+    {
+      "file": "dohoon-mcs_with_validator.cpp",
+      "author": "dohoon",
+      "tag": "OK",
+      "family": "abs",
+      "desc": "MAIN과 같은 풀이에 입력 검증 assert를 붙였다."
+    },
+    {
+      "file": "find_for_bigk_cs.cpp",
+      "author": "dohoon",
+      "tag": "OK",
+      "family": "abs",
+      "desc": "MAIN과 같은 풀이에 표시할 정점 수 상한을 assert로 걸어, $K$가 커지는 입력을 찾는 데 썼다."
+    },
+    {
+      "file": "lky_solution.cpp",
+      "author": "kukul",
+      "tag": "OK",
+      "family": "abs",
+      "desc": "센트로이드 트리를 한 번 만들고 목표에서 루트까지 올라가며 칠한다. 기준은 전체 XOR. $n\\le 60$은 목표만 다른 색으로 만들고, 그 색이 0인지 1인지는 개수로 판별한다.",
+      "source": false
+    },
+    {
+      "file": "cologne-soln.rs",
+      "author": "cologne",
+      "tag": "OK",
+      "family": "rel",
+      "desc": "색을 절대값 대신 \"현재 센트로이드와 같다/다르다\" 관계로 정한다. 다음 센트로이드는 이웃 갈래 중 색이 튀는 하나다. 관계를 만족하는 두 가지 칠하기 중 적게 뒤집는 쪽을 고른다.",
+      "source": false
+    },
+    {
+      "file": "cologne-20.rs",
+      "author": "cologne",
+      "tag": "OK",
+      "family": "rel",
+      "desc": "cologne-soln에서 관계로 묶인 덩어리마다 따로 뒤집을지 고르게 해 $K$를 20 안쪽으로 줄였다.",
+      "source": false
+    },
+    {
+      "file": "mjhmjh1104.cpp",
+      "author": "mjhmjh1104",
+      "tag": "OK",
+      "family": "rel",
+      "desc": "경로 위 센트로이드는 부모 센트로이드와 같은 색, 옆 갈래는 다른 색으로 칠한다. 전체 XOR을 쓰지 않고, 뒤집을 정점이 절반을 넘으면 표시한 정점 전체를 반대로 뒤집는다.",
+      "source": false
+    },
+    {
+      "file": "cologne-wa.rs",
+      "author": "cologne",
+      "tag": "REJ",
+      "family": "rel",
+      "desc": "관계 방식이지만 단계마다 그 자리에서 바로 색을 정해서 전체적으로 덜 뒤집는 선택을 못 한다.",
+      "source": false
+    },
+    {
+      "file": "cologne-kill-on-double-cent.rs",
+      "author": "cologne",
+      "tag": "REJ",
+      "family": "rel",
+      "desc": "cologne-wa에 \"목표가 이중 센트로이드가 아니다\"라는 assert를 걸어, 그런 테스트가 있는지 확인하는 용도.",
+      "source": false
+    },
+    {
+      "file": "dohoon-plzplzplzac.cpp",
+      "author": "dohoon",
+      "tag": "WA",
+      "family": "abs",
+      "desc": "MAIN의 초기 버전. 반대로 뒤집기를 판단할 때 표시하지 않은 정점까지 세어서, 반대로 뒤집는 경우가 생기지 않는다."
+    },
+    {
+      "file": "lky_wrong_pass_second.cpp",
+      "author": "kukul",
+      "tag": "WA",
+      "family": "abs",
+      "desc": "lky_solution에서 이중 센트로이드 처리를 뺐다.",
+      "source": false
+    },
+    {
+      "file": "lky_less_than_60.cpp",
+      "author": "kukul",
+      "tag": "WA",
+      "family": "small",
+      "desc": "$n\\le 60$만 처리한다.",
+      "source": false
+    },
+    {
+      "file": "less_than_30.cpp",
+      "author": "dohoon",
+      "tag": "WA",
+      "family": "small",
+      "desc": "$n\\le 30$만 처리한다."
+    },
+    {
+      "file": "hjroh0315_bad.cpp",
+      "author": "chromate00",
+      "tag": "WA",
+      "family": "small",
+      "desc": "목표 반경 4 안을 소수 색으로 칠하고, 2차 실행에서 반경 4 안의 색 비율이 가장 튀는 정점을 고르는 휴리스틱.",
+      "source": false
+    },
+    {
+      "file": "small.cpp",
+      "author": "chromate00",
+      "tag": "WA",
+      "family": "small",
+      "desc": "목표만 1, 나머지를 0으로 만든다.",
+      "source": false
+    },
+    {
+      "file": "small2.cpp",
+      "author": "chromate00",
+      "tag": "WA",
+      "family": "small",
+      "desc": "목표만 0, 나머지를 1로 만든다.",
+      "source": false
+    },
+    {
+      "file": "mustwrong.cpp",
+      "author": "chromate00",
+      "tag": "WA",
+      "family": "small",
+      "desc": "앞 30개 정점만 보고, 2차 실행에서는 항상 1을 출력한다.",
+      "source": false
+    }
+  ]
+}

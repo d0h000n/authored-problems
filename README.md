@@ -5,6 +5,7 @@ Algorithm problems I've authored, packaged with Polygon for use across online ju
 ## Table of Contents
  
 - [About](#about)
+- [Website](#website)
 - [Difficulty Levels](#difficulty-levels)
 - [Problem List](#problem-list)
 - [Usage Policy](#usage-policy)
@@ -15,6 +16,24 @@ Algorithm problems I've authored, packaged with Polygon for use across online ju
 ## About
 
 This repository hosts a collection of competitive programming problems authored by **Dohoon Kim (김도훈)**. Each problem is provided as a [Polygon](https://polygon.codeforces.com/) package, which includes statements, test data, validators, checkers, and reference solutions — ready to be imported into Polygon-compatible online judges (Codeforces Gym, QOJ, Universal Cup, DOMjudge, etc.).
+
+## Website
+
+The problem site — a short statement for every problem, a timeline, and in-depth pages with solution visualizations — is built from this repository.
+
+- Live: <https://d0h000n.github.io/authored-problems/> (published by GitHub Actions on every push to `main`)
+- Build locally: `python3 site/build.py` → `dist/index.html` (Python standard library only)
+
+| Path | What it holds |
+|---|---|
+| `data/problems.json` | Every problem: title, solved.ac tier, contest, authors, reviewers, limits, BOJ stats, and the short statement shown on the site |
+| `data/site.json` | Site-wide settings: owner, BOJ handle, repository, date of the stats |
+| `features/<problem-id>/` | Optional in-depth page for one problem: `feature.json` lists the tabs, each tab is an HTML fragment, and `tests.json` / `solutions.json` / `judging.json` feed its tables |
+| `site/template.html`, `site/build.py` | Page template and the build script |
+
+To add an in-depth page, create `features/<problem-id>/feature.json` pointing at the problem's package folder and list its tabs; it then appears in the "자세히 정리한 문제" section automatically. Tab fragments can pull source files from the package with `<!--@code PATH-->`.
+
+The `shuffled-tree` package ships without its generated tests; they can be regenerated from the generators listed in its `problem.xml`.
 
 ## Difficulty Levels
 
@@ -29,7 +48,7 @@ This repository hosts a collection of competitive programming problems authored 
 | 슬라이딩 퍼즐 마스터 | 🔴 **Hard** | 2023 신촌지역 대학생 프로그래밍 대회 동아리 연합 겨울 대회 (SUAPC 2023 Winter) E번 | [BOJ 27526](https://www.acmicpc.net/problem/27526) | [puzzle](./puzzle) |
 | Sieve Game | 🔵 **Easy** | - 2023 KAIST 13th ICPC Mock Competition B번 <br> - Petrozavodsk Programming Camp Summer 2024 Day 2: K-ontest B번 | [BOJ 30293](https://www.acmicpc.net/problem/30293) |
 | 고양이 리그 | 🔵 **Easy** | 2023 제1회 춘배컵 N번 | [BOJ 30415](https://www.acmicpc.net/problem/30415) |
-| 신촌방위본부: 지하 벙커의 비밀 | 🔴 **Hard** | 2024 신촌지역 대학생 프로그래밍 대회 동아리 연합 겨울 대회 (SUAPC 2024 Winter) K번 | [BOJ 31426](https://www.acmicpc.net/problem/31426) |
+| 신촌방위본부: 지하 벙커의 비밀 | 🔴 **Hard** | 2024 신촌지역 대학생 프로그래밍 대회 동아리 연합 겨울 대회 (SUAPC 2024 Winter) K번 | [BOJ 31426](https://www.acmicpc.net/problem/31426) | [shuffled-tree](./shuffled-tree) |
 | 지워진 ETT | 🟡 **Medium** | 2024 신촌지역 대학생 프로그래밍 동아리 연합 여름 대회 (SUAPC 2024 Summer) G번 | [BOJ 32164](https://www.acmicpc.net/problem/32164) |
 | 트리 장인 | 🔵 **Easy** | 2024 한양대학교 · 세종대학교 연합 프로그래밍 대회 (HSPC) Intermediate H번 | [BOJ 32340](https://www.acmicpc.net/problem/32340) | [make-tree](./make-tree) |
 | Simple Tree Decomposition Problem | 🔴 **Hard** | 2024 KAIST 14th ICPC Mock Competition L번 | [BOJ 32472](https://www.acmicpc.net/problem/32472) |
